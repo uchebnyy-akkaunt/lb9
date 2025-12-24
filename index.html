@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обход графа в ширину (BFS)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Обход графа в ширину (BFS)</h1>
+    </header>
+
+    <div class="input-section">
+        <h2>Параметры графа</h2>
+        <div class="input-group">
+            <label for="vertexCount">Количество вершин:</label>
+            <input type="number" id="vertexCount" min="2" max="20" value="6">
+        </div>
+        <div class="input-group">
+            <label for="probability">Вероятность связи (0.1 - 0.9):</label>
+            <input type="number" id="probability" min="0.1" max="0.9" step="0.1" value="0.5">
+        </div>
+        <button id="generateGraph" class="btn primary">Сгенерировать граф</button>
+    </div>
+
+    <div class="output-section">
+        <div class="output-column">
+            <h2>Матрица смежности</h2>
+            <div id="adjacencyMatrix" class="matrix-container"></div>
+        </div>
+        <div class="output-column">
+            <h2>Список смежности</h2>
+            <div id="adjacencyList" class="list-container"></div>
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <div class="stat-card">
+            <div class="stat-content">
+                <div class="stat-label">Вершин</div>
+                <div id="vertexCountDisplay" class="stat-value">0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-content">
+                <div class="stat-label">Рёбер</div>
+                <div id="edgeCountDisplay" class="stat-value">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bfs-section">
+        <h2>Обход в ширину (BFS)</h2>
+        <div class="bfs-controls">
+            <div class="input-group">
+                <label for="startVertex">Начальная вершина:</label>
+                <input type="number" id="startVertex" min="0" value="0">
+            </div>
+            <div class="buttons">
+                <button id="bfsMatrixStd" class="btn secondary">BFS по матрице (std queue)</button>
+                <button id="bfsMatrixCustom" class="btn secondary">BFS по матрице (custom queue)</button>
+                <button id="bfsAdjList" class="btn secondary">BFS по списку смежности</button>
+                <button id="clearResults" class="btn tertiary">Очистить результаты</button>
+            </div>
+        </div>
+        <div class="results">
+            <div class="result-column">
+                <h3>Порядок обхода</h3>
+                <div id="bfsOrder" class="order-container"></div>
+            </div>
+            <div class="result-column">
+                <h3>Время выполнения</h3>
+                <div id="executionTime" class="time-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="comparison-section">
+        <h2>Сравнение времени выполнения</h2>
+        <div class="comparison-controls">
+            <div class="input-group">
+                <label for="testVertexCount">Количество вершин для теста:</label>
+                <input type="number" id="testVertexCount" min="2" max="100" value="10">
+            </div>
+            <div class="input-group">
+                <label for="testProbability">Вероятность связи:</label>
+                <input type="number" id="testProbability" min="0.1" max="0.9" step="0.1" value="0.5">
+            </div>
+            <div class="input-group">
+                <label for="iterations">Количество итераций:</label>
+                <input type="number" id="iterations" min="1" max="100" value="10">
+            </div>
+            <button id="runComparison" class="btn primary">Запустить сравнение</button>
+        </div>
+        <div id="comparisonResults" class="comparison-results"></div>
+    </div>
+</div>
+
+<script src="queue.js"></script>
+<script src="graph.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
